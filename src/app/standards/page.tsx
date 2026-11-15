@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
-import { Factory, FileCheck2, ShieldCheck } from "lucide-react";
+import { Factory, FileCheck2, ShieldCheck, Flame, Shield, Info } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import { CertificationPictogram } from "@/components/ui/CertificationMarks";
 import Lightbox from "@/components/ui/Lightbox";
@@ -330,65 +330,260 @@ export default function Standards() {
         </div>
       </section>
 
+      {/* ─── EN 388:2016 ─── */}
       <section className="pb-24">
         <div className="container">
           <div className="bg-white border-l-4 border-l-accent border border-slate-200 p-8 lg:p-12 rounded shadow-sm mb-16">
-            <h2 className="font-display text-4xl text-text-primary mb-2">EN 388:2016</h2>
-            
-            <div className="mb-8 p-4 bg-accent/10 border border-accent/20 rounded-lg flex items-start gap-4">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                <ShieldCheck className="h-4 w-4" />
-              </div>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
               <div>
-                <h4 className="text-sm font-bold text-accent mb-1 uppercase tracking-widest">OFFICIAL UPGRADE NOTICE</h4>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  The Cephas 13-Inch Chemical Resistant Gloves (Model: CNF 15) have successfully passed enhanced mechanical risk testing and are now officially certified for <strong className="text-accent">EN 388 Cut Resistance Level 1</strong>. Please refer to the updated CE certificate (0598/PPE/23/4194 Issue 2).
-                </p>
+                <h2 className="font-display text-4xl text-text-primary mb-2">EN 388:2016</h2>
+                <h3 className="font-bold text-accent uppercase tracking-widest text-sm">
+                  PROTECTIVE GLOVES AGAINST MECHANICAL RISKS
+                </h3>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-accent/10 text-accent rounded-lg text-xs font-bold font-mono tracking-wider w-fit">
+                <Shield className="w-4 h-4" />
+                PICTOGRAM: 4 NUMBERS + 1–2 LETTERS
               </div>
             </div>
 
-            <h3 className="font-bold text-accent uppercase tracking-widest text-sm mb-6">MECHANICAL RISKS</h3>
-            <p className="text-text-secondary mb-10 max-w-3xl leading-relaxed">Abrasion resistance, cut resistance, tearing strength, puncture resistance and impact protection are tested.</p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mb-12 font-mono text-sm text-text-secondary">
-              {["A. Abrasion resistance|(0–4)","B. Cut resistance, coup|(0–5)","C. Tearing strength|(0–4)","D. Puncture resistance|(0–4)","E. Cut resistance, TDM-100|(A–F)","F. Impact protection|(A–F, P)"].map(s=>{const[l,v]=s.split("|");return <div key={l} className="flex items-center justify-between border-b border-slate-200 pb-2"><span>{l}</span><span className="text-text-primary">{v}</span></div>;})}
+            <p className="text-text-secondary mb-8 max-w-4xl leading-relaxed">
+              According to this standard, characteristics such as abrasion resistance, cut resistance, tearing strength, puncture resistance and impact protection are tested. In conjunction with the pictogram, four numbers and one, or two letters, will be displayed. These signs indicate the performance of the glove.
+            </p>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 mb-10 font-mono text-sm text-text-secondary bg-slate-50 p-6 rounded-lg border border-slate-200">
+              {[
+                "A. Abrasion resistance|(0–4)",
+                "B. Cut resistance, coup test|(0–5)",
+                "C. Tearing strength|(0–4)",
+                "D. Puncture resistance|(0–4)",
+                "E. Cut resistance, TDM-100 test ISO 13997|(A–F)",
+                "F. Impact protection|(P if claimed)",
+              ].map((s) => {
+                const [l, v] = s.split("|");
+                return (
+                  <div key={l} className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="font-semibold text-text-primary">{l}</span>
+                    <span className="text-accent font-bold">{v}</span>
+                  </div>
+                );
+              })}
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm whitespace-nowrap mb-8 border border-slate-200">
-                <thead><tr className={thCls}><th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Parameter</th><th className="py-3 px-4 text-center">Level 0</th><th className="py-3 px-4 text-center">Level 1</th><th className="py-3 px-4 text-center">Level 2</th><th className="py-3 px-4 text-center">Level 3</th><th className="py-3 px-4 text-center">Level 4</th><th className="py-3 px-4 text-center rounded-tr">Level 5</th></tr></thead>
+
+            <h4 className="font-display text-2xl text-text-primary mb-4">Mechanical Performance Levels</h4>
+            <div className="overflow-x-auto mb-6">
+              <table className="w-full text-left text-sm whitespace-nowrap border border-slate-200">
+                <thead>
+                  <tr className={thCls}>
+                    <th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Test Parameter</th>
+                    <th className="py-3 px-4 text-center">Level 0</th>
+                    <th className="py-3 px-4 text-center">Level 1</th>
+                    <th className="py-3 px-4 text-center">Level 2</th>
+                    <th className="py-3 px-4 text-center">Level 3</th>
+                    <th className="py-3 px-4 text-center">Level 4</th>
+                    <th className="py-3 px-4 text-center rounded-tr">Level 5</th>
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-slate-200">
-                  <tr className="bg-white"><td className={tdL}>A. Abrasion</td><td className="text-center">&lt;100</td><td className="text-center">≥100</td><td className="text-center">≥500</td><td className="text-center">≥2000</td><td className="text-center">≥8000</td><td className="text-center">≥20000</td></tr>
-                  <tr className="bg-slate-50"><td className={tdL}>B. Cut (Coup)</td><td className="text-center">&lt;1.2</td><td className="text-center">≥1.2</td><td className="text-center">≥2.5</td><td className="text-center">≥5.0</td><td className="text-center">≥10.0</td><td className="text-center">≥20.0</td></tr>
-                  <tr className="bg-white"><td className={tdL}>C. Tear (N)</td><td className="text-center">&lt;10</td><td className="text-center">≥10</td><td className="text-center">≥25</td><td className="text-center">≥50</td><td className="text-center">≥75</td><td className="text-center">≥125N</td></tr>
-                  <tr className="bg-slate-50"><td className={tdL}>D. Puncture (N)</td><td className="text-center">&lt;20</td><td className="text-center">≥20</td><td className="text-center">≥60</td><td className="text-center">≥100</td><td className="text-center">≥150</td><td className="text-center">≥250N</td></tr>
+                  <tr className="bg-white">
+                    <td className={tdL}>A. Abrasion (Cycles)</td>
+                    <td className="text-center text-text-tertiary">&lt;100</td>
+                    <td className="text-center font-medium">≥100</td>
+                    <td className="text-center font-medium">≥500</td>
+                    <td className="text-center font-medium">≥2000</td>
+                    <td className="text-center font-medium">≥8000</td>
+                    <td className="text-center font-medium">≥20000</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className={tdL}>B. Cut, coup test (index)</td>
+                    <td className="text-center text-text-tertiary">&lt;1.2</td>
+                    <td className="text-center font-medium">≥1.2</td>
+                    <td className="text-center font-medium">≥2.5</td>
+                    <td className="text-center font-medium">≥5.0</td>
+                    <td className="text-center font-medium">≥10.0</td>
+                    <td className="text-center font-medium">≥20.0</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className={tdL}>C. Tear (Newton)</td>
+                    <td className="text-center text-text-tertiary">&lt;10</td>
+                    <td className="text-center font-medium">≥10</td>
+                    <td className="text-center font-medium">≥25</td>
+                    <td className="text-center font-medium">≥50</td>
+                    <td className="text-center font-medium">≥75</td>
+                    <td className="text-center font-medium">≥125</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className={tdL}>D. Puncture (Newton)</td>
+                    <td className="text-center text-text-tertiary">&lt;20</td>
+                    <td className="text-center font-medium">≥20</td>
+                    <td className="text-center font-medium">≥60</td>
+                    <td className="text-center font-medium">≥100</td>
+                    <td className="text-center font-medium">≥150</td>
+                    <td className="text-center font-medium">≥250</td>
+                  </tr>
                 </tbody>
               </table>
+            </div>
+
+            <h4 className="font-display text-2xl text-text-primary mb-4">ISO 13997 Cut Resistance (TDM-100 Test)</h4>
+            <div className="overflow-x-auto mb-6">
               <table className="w-full text-left text-sm whitespace-nowrap border border-slate-200">
-                <thead><tr className={thCls}><th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Parameter</th><th className="py-3 px-4 text-center">A</th><th className="py-3 px-4 text-center">B</th><th className="py-3 px-4 text-center">C</th><th className="py-3 px-4 text-center">D</th><th className="py-3 px-4 text-center">E</th><th className="py-3 px-4 text-center rounded-tr">F</th></tr></thead>
-                <tbody><tr className="bg-white"><td className={tdL}>E. Cut (TDM-100)</td><td className="text-center">&lt;2N</td><td className="text-center">≥5N</td><td className="text-center">≥10N</td><td className="text-center">≥15N</td><td className="text-center">≥22N</td><td className="text-center">≥30N</td></tr></tbody>
+                <thead>
+                  <tr className={thCls}>
+                    <th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Test Parameter</th>
+                    <th className="py-3 px-4 text-center">Level A</th>
+                    <th className="py-3 px-4 text-center">Level B</th>
+                    <th className="py-3 px-4 text-center">Level C</th>
+                    <th className="py-3 px-4 text-center">Level D</th>
+                    <th className="py-3 px-4 text-center">Level E</th>
+                    <th className="py-3 px-4 text-center rounded-tr">Level F</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="bg-white">
+                    <td className={tdL}>E. Cut, TDM-100 test (Newton)</td>
+                    <td className="text-center font-medium">&lt;2N</td>
+                    <td className="text-center font-medium">≥5N</td>
+                    <td className="text-center font-medium">≥10N</td>
+                    <td className="text-center font-medium">≥15N</td>
+                    <td className="text-center font-medium">≥22N</td>
+                    <td className="text-center font-medium">≥30N</td>
+                  </tr>
+                </tbody>
               </table>
+            </div>
+
+            {/* Impact Protection Callout */}
+            <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg flex items-start gap-4">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <Info className="h-4 w-4" />
+              </div>
+              <div>
+                <h5 className="text-sm font-bold text-text-primary mb-1 uppercase tracking-wider">
+                  F. Impact Protection Requirement
+                </h5>
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  If the glove has impact protection (such as TPR rubber knuckle and finger guards found on the Cephas <strong>Impact Pro</strong>), this information is designated by the letter <strong className="text-accent font-mono font-bold">‘P’</strong> as the 6th and final sign (e.g. <strong>4X4XF P</strong>). If no ‘P’ sign is displayed, no impact protection is claimed.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ─── EN 407:2004 ─── */}
       <section className="pb-24">
         <div className="container">
           <div className="bg-white border-l-4 border-l-accent border border-slate-200 p-8 lg:p-12 rounded shadow-sm">
-            <h2 className="font-display text-4xl text-text-primary mb-2">EN 407:2004</h2>
-            <h3 className="font-bold text-accent uppercase tracking-widest text-sm mb-6">THERMAL RISKS</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 mb-12 font-mono text-sm text-text-secondary">
-              {["A. Burning behaviour|(0–4)","B. Contact heat|(0–4)","C. Convective heat|(0–4)","D. Radiant heat|(0–4)","E. Small splashes|(0–4)","F. Large quantities|(0–4)"].map(s=>{const[l,v]=s.split("|");return <div key={l} className="flex items-center justify-between border-b border-slate-200 pb-2"><span>{l}</span><span className="text-text-primary">{v}</span></div>;})}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <div>
+                <h2 className="font-display text-4xl text-text-primary mb-2">EN 407:2004</h2>
+                <h3 className="font-bold text-accent uppercase tracking-widest text-sm">
+                  PROTECTIVE GLOVES AGAINST THERMAL RISKS (HEAT AND/OR FIRE)
+                </h3>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-500/10 text-orange-600 rounded-lg text-xs font-bold font-mono tracking-wider w-fit">
+                <Flame className="w-4 h-4" />
+                THERMAL PERFORMANCE 1–4
+              </div>
             </div>
+
+            <p className="text-text-secondary mb-8 max-w-4xl leading-relaxed">
+              This standard specifies demands and test methods for protective gloves that shall protect against heat and/or fire. The numbers given besides the pictogram indicate the glove&apos;s performance for each test in the standard. The higher the number, the better the performance level.
+            </p>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 mb-10 font-mono text-sm text-text-secondary bg-slate-50 p-6 rounded-lg border border-slate-200">
+              {[
+                "A. Burning behaviour|(0–4)",
+                "B. Contact heat|(0–4)",
+                "C. Convective heat|(0–4)",
+                "D. Radiant heat|(0–4)",
+                "E. Small splashes of molten metal|(0–4)",
+                "F. Large quantities of molten metal|(0–4)",
+              ].map((s) => {
+                const [l, v] = s.split("|");
+                return (
+                  <div key={l} className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="font-semibold text-text-primary">{l}</span>
+                    <span className="text-orange-600 font-bold">{v}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <h4 className="font-display text-2xl text-text-primary mb-4">Thermal Performance Ratings</h4>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm whitespace-nowrap border border-slate-200">
-                <thead><tr className={thCls}><th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Parameter</th><th className="py-3 px-4">Level 1</th><th className="py-3 px-4">Level 2</th><th className="py-3 px-4">Level 3</th><th className="py-3 px-4 rounded-tr">Level 4</th></tr></thead>
+                <thead>
+                  <tr className={thCls}>
+                    <th className="py-3 px-4 rounded-tl border-l-2 border-l-accent">Test Parameter</th>
+                    <th className="py-3 px-4">Level 1</th>
+                    <th className="py-3 px-4">Level 2</th>
+                    <th className="py-3 px-4">Level 3</th>
+                    <th className="py-3 px-4 rounded-tr">Level 4</th>
+                  </tr>
+                </thead>
                 <tbody className="divide-y divide-slate-200">
-                  <tr className="bg-white"><td className={tdL}>A. Burning</td><td className="text-text-secondary">&lt;20s</td><td>&lt;10/&lt;120s</td><td>&lt;3/&lt;25s</td><td>&lt;2/&lt;5s</td></tr>
-                  <tr className="bg-slate-50"><td className={tdL}>B. Contact</td><td className="text-text-secondary">100°C ≥15s</td><td>250°C ≥15s</td><td>350°C ≥15s</td><td>450°C ≥15s</td></tr>
-                  <tr className="bg-white"><td className={tdL}>C. Convective</td><td className="text-text-secondary">≥4s</td><td>≥7s</td><td>≥10s</td><td>≥18s</td></tr>
-                  <tr className="bg-slate-50"><td className={tdL}>D. Radiant</td><td className="text-text-secondary">≥7s</td><td>≥20s</td><td>≥50s</td><td>≥95s</td></tr>
-                  <tr className="bg-white"><td className={tdL}>E. Splashes</td><td className="text-text-secondary">≥10s</td><td>≥15s</td><td>≥25s</td><td>≥35s</td></tr>
-                  <tr className="bg-slate-50"><td className={tdL}>F. Large qty</td><td className="text-text-secondary">10g</td><td>60g</td><td>120g</td><td>200g</td></tr>
+                  <tr className="bg-white">
+                    <td className={tdL}>
+                      <div>A. Burning behaviour</div>
+                      <div className="text-[11px] font-normal text-text-tertiary">After-flame / After-glow time</div>
+                    </td>
+                    <td className="text-text-secondary py-3 px-4">
+                      <div>&lt; 20 sec.</div>
+                      <div className="text-xs text-text-tertiary font-mono">After-glow: —</div>
+                    </td>
+                    <td className="text-text-secondary py-3 px-4">
+                      <div>&lt; 10 sec.</div>
+                      <div className="text-xs text-text-tertiary font-mono">After-glow: &lt; 120s</div>
+                    </td>
+                    <td className="text-text-secondary py-3 px-4">
+                      <div>&lt; 3 sec.</div>
+                      <div className="text-xs text-text-tertiary font-mono">After-glow: &lt; 25s</div>
+                    </td>
+                    <td className="text-text-secondary py-3 px-4">
+                      <div>&lt; 2 sec.</div>
+                      <div className="text-xs text-text-tertiary font-mono">After-glow: &lt; 5s</div>
+                    </td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className={tdL}>
+                      <div>B. Contact heat</div>
+                      <div className="text-[11px] font-normal text-text-tertiary">Threshold temp. &amp; time</div>
+                    </td>
+                    <td className="text-text-secondary font-medium py-3 px-4">100°C (≥ 15 sec.)</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">250°C (≥ 15 sec.)</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">350°C (≥ 15 sec.)</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">450°C (&gt; 15 sec.)</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className={tdL}>C. Convective heat</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 4 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 7 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 10 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 18 sec.</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className={tdL}>D. Radiant heat</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 7 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 20 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 50 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 95 sec.</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className={tdL}>E. Small splashes of molten metal</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 10 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 15 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 25 sec.</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">≥ 35 sec.</td>
+                  </tr>
+                  <tr className="bg-slate-50">
+                    <td className={tdL}>F. Large quantities of molten metal</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">10g</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">60g</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">120g</td>
+                    <td className="text-text-secondary font-medium py-3 px-4">200g</td>
+                  </tr>
                 </tbody>
               </table>
             </div>

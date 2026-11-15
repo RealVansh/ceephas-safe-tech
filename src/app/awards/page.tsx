@@ -302,7 +302,7 @@ export default function Awards() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-900 via-slate-900 to-accent/5 p-8 md:p-12"
+            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-900 via-slate-900 to-accent/5 p-5 sm:p-8 md:p-12"
           >
             {/* Exhibition Header */}
             <div className="flex flex-col md:flex-row md:items-center gap-6 mb-10">
@@ -380,11 +380,11 @@ export default function Awards() {
             </div>
 
             {/* Badge */}
-            <div className="mt-8 flex items-center justify-center gap-3">
+            <div className="mt-8 flex items-center justify-center gap-3 w-full">
               <div className="hidden sm:block h-[1px] flex-1 bg-slate-700/50" />
-              <span className="text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.2em] text-text-tertiary text-center leading-relaxed">
+              <p className="min-w-0 text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-[0.2em] text-text-tertiary text-center leading-relaxed break-words px-2">
                 South Asia&apos;s Largest Occupational Safety &amp; Health Event
-              </span>
+              </p>
               <div className="hidden sm:block h-[1px] flex-1 bg-slate-700/50" />
             </div>
           </motion.div>
@@ -411,7 +411,7 @@ export default function Awards() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-900 via-slate-900 to-accent/5 p-8 md:p-12"
+            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-gradient-to-br from-slate-900 via-slate-900 to-accent/5 p-5 sm:p-8 md:p-12"
           >
             <div className="grid md:grid-cols-2 gap-10 items-center">
               {/* Text */}
@@ -480,7 +480,7 @@ export default function Awards() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-900 p-8 md:p-12"
+            className="relative overflow-hidden rounded-2xl border border-slate-700/50 bg-slate-900 p-5 sm:p-8 md:p-12"
           >
             <div className="flex items-start gap-6">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-500/15 text-green-500">

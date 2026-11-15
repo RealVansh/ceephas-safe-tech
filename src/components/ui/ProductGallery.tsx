@@ -2,16 +2,35 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import ProductImagePlaceholder from "./ProductImagePlaceholder";
 
 type Props = {
   images: string[];
   productName: string;
+  placeholderLabel?: string;
+  placeholderColor?: string;
 };
 
-export default function ProductGallery({ images, productName }: Props) {
+export default function ProductGallery({
+  images,
+  productName,
+  placeholderLabel,
+  placeholderColor,
+}: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hasError, setHasError] = useState(false);
 
-  if (images.length === 0) return null;
+  if (images.length === 0 || hasError) {
+    return (
+      <div className="relative aspect-[4/3] sm:aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mb-4 shadow-sm">
+        <ProductImagePlaceholder
+          label={placeholderLabel || productName}
+          color={placeholderColor}
+          size="full"
+        />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -24,11 +43,12 @@ export default function ProductGallery({ images, productName }: Props) {
           className="object-cover transition-opacity duration-300"
           sizes="(max-width: 1024px) 100vw, 58vw"
           priority={activeIndex === 0}
+          onError={() => setHasError(true)}
         />
       </div>
 
       {/* Thumbnail Strip */}
-      {images.length > 1 && (
+      {images.length > 1 && !hasError && (
         <div className="flex gap-3 overflow-x-auto pb-2">
           {images.map((img, i) => (
             <button

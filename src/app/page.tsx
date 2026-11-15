@@ -264,7 +264,7 @@ export default function Home() {
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
             <AnimatedStat value={8400000} suffix="+" label="Pairs / Year Capacity" />
-            <AnimatedStat value={16} suffix="" label="Product Variants" />
+            <AnimatedStat value={27} suffix="" label="Product Variants" />
             <AnimatedStat value={6} suffix="" label="Globally Relevant Credentials" />
           </div>
         </div>
@@ -308,7 +308,7 @@ export default function Home() {
           <SectionHeader
             label="Our Products"
             title="ENGINEERED FOR EVERY HAZARD"
-            subtitle="From chemical splash to cut-level E — a glove for every industrial challenge."
+            subtitle="From chemical splash to cut-level F — a glove for every industrial challenge."
           />
 
           {/* Filter Tabs */}
@@ -356,7 +356,7 @@ export default function Home() {
 
           <div className="text-center">
             <Link href="/products" className="inline-flex items-center gap-2 px-8 py-3.5 border border-slate-300 text-text-primary font-bold tracking-widest uppercase rounded hover:bg-white hover:border-accent/40 hover:shadow-[0_8px_20px_rgba(47,49,146,0.06)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-out text-sm shadow-sm">
-              View All 16 Products <ArrowRight className="w-4 h-4" />
+              View All 27 Products <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

@@ -6,6 +6,7 @@ import ProductImagePlaceholder from "@/components/ui/ProductImagePlaceholder";
 import ProductGallery from "@/components/ui/ProductGallery";
 import ProductCard from "@/components/ui/ProductCard";
 import ProductConfigurator from "@/components/ui/ProductConfigurator";
+import BackToProducts from "@/components/ui/BackToProducts";
 import { getProductBySlug, getRelatedProducts, products } from "@/data/products";
 
 const siteUrl = "https://www.cephasmedical.net";
@@ -115,13 +116,16 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   ];
 
   return (
-    <div className="bg-white min-h-screen pt-32 pb-24 overflow-x-hidden">
+    <div className="bg-white min-h-screen pt-8 pb-24 overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="container">
-        
+        {/* Back to Products */}
+        <div className="mb-4">
+          <BackToProducts />
+        </div>
 
         {/* ─── Two Column Layout ─── */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 mb-24 overflow-hidden">
@@ -129,7 +133,12 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
           {/* LEFT COLUMN: Image Gallery & Certs */}
           <div className="lg:col-span-7 animate-fade-in-up">
             {product.images.length > 0 ? (
-              <ProductGallery images={product.images} productName={product.name} />
+              <ProductGallery
+                images={product.images}
+                productName={product.name}
+                placeholderLabel={product.code}
+                placeholderColor={product.accentColor}
+              />
             ) : (
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mb-6 shadow-sm">
                 <ProductImagePlaceholder label={product.code} color={product.accentColor} size="lg" />
@@ -152,11 +161,6 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
               <span className="px-3 py-1 bg-accent/10 text-xs font-mono text-accent rounded tracking-wider font-semibold">
                 {product.code}
               </span>
-              {product.cutLevel && (
-                <span className="flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-widest">
-                  Cut Level {product.cutLevel} <span className="text-lg leading-none">▲</span>
-                </span>
-              )}
               {product.badge && (
                 <span className="px-3 py-1 bg-cta/10 text-cta text-xs font-bold uppercase tracking-widest rounded-full">
                   {product.badge}

@@ -3,7 +3,9 @@
 const productSlugs = [
   "chem-13", "chem-15", "chem-18", "cst-lf-w", "cst-pu-w", "cst-pu-g",
   "cst-pu-b", "cst-fnc", "cst-tesd", "cst-pesd", "cst-clc", "cst-flexigrip",
-  "cst-cut-c", "cst-gn-cut-d", "cst-opu-cut-d", "cst-bpu-cut-e"
+  "cst-cut-c", "cst-gn-cut-d", "cst-opu-cut-d", "cst-bpu-cut-e",
+  "grip-guard-max", "impact-pro", "nitrigrip-1", "cst-pet-c", "cst-kev-h",
+  "cst-hppe-f", "cst-cut-d-l", "cst-aram-f", "cst-hppe-fl", "cst-slv-d", "cst-heat"
 ];
 
 module.exports = {

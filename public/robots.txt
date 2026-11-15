@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://www.cephasmedical.net
+Host: https://www.cephassafetech.com
 
 # Sitemaps
-Sitemap: https://www.cephasmedical.net/sitemap.xml
+Sitemap: https://www.cephassafetech.com/sitemap.xml

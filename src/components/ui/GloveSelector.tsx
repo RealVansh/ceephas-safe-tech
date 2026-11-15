@@ -16,6 +16,9 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle2,
+  Hammer,
+  Flame,
+  Utensils,
 } from "lucide-react";
 import { products, Product } from "@/data/products";
 
@@ -23,18 +26,24 @@ import { products, Product } from "@/data/products";
 type IndustryKey =
   | "chemical"
   | "oil-gas"
-  | "electronics"
   | "glass-metal"
+  | "construction"
+  | "foundry-heat"
+  | "food-processing"
+  | "electronics"
   | "tyre-rubber"
   | "general";
 
 type HazardKey =
   | "chemical-splash"
   | "cut-sharp"
+  | "impact"
+  | "heat"
+  | "food-safe"
   | "oil-grease"
+  | "arm-sleeve"
   | "static"
-  | "abrasion"
-  | "heat";
+  | "abrasion";
 
 interface IndustryOption {
   key: IndustryKey;
@@ -66,18 +75,39 @@ const INDUSTRIES: IndustryOption[] = [
     suggestedHazards: ["chemical-splash", "oil-grease", "heat"],
   },
   {
+    key: "glass-metal",
+    label: "Glass & Sheet Metal",
+    icon: Hand,
+    desc: "Sharp edges, cutting, stamping, fabrication",
+    suggestedHazards: ["cut-sharp", "arm-sleeve"],
+  },
+  {
+    key: "construction",
+    label: "Construction & Heavy Engineering",
+    icon: Hammer,
+    desc: "Impact, heavy tooling, rigging, fabrication",
+    suggestedHazards: ["impact", "cut-sharp", "oil-grease"],
+  },
+  {
+    key: "foundry-heat",
+    label: "Foundry, Welding & High Heat",
+    icon: Flame,
+    desc: "Extreme thermal, radiant heat, molten metals",
+    suggestedHazards: ["heat", "cut-sharp"],
+  },
+  {
+    key: "food-processing",
+    label: "Food Processing & Agriculture",
+    icon: Utensils,
+    desc: "Food safe contact, filleting, meat cutting, dairy",
+    suggestedHazards: ["food-safe", "cut-sharp"],
+  },
+  {
     key: "electronics",
     label: "Electronics & EV Assembly",
     icon: Zap,
     desc: "PCB handling, ESD-sensitive components",
     suggestedHazards: ["static", "abrasion"],
-  },
-  {
-    key: "glass-metal",
-    label: "Glass & Sheet Metal",
-    icon: Hand,
-    desc: "Sharp edges, cutting, stamping, fabrication",
-    suggestedHazards: ["cut-sharp", "abrasion"],
   },
   {
     key: "tyre-rubber",
@@ -104,27 +134,42 @@ const HAZARDS: HazardOption[] = [
   {
     key: "cut-sharp",
     label: "Cut & Sharp Object Handling",
-    desc: "Protection from blades, glass, sheet metal edges",
+    desc: "Protection from blades, glass, metal (Cut Level C to F)",
+  },
+  {
+    key: "impact",
+    label: "Heavy Impact & Pinch Protection",
+    desc: "TPR back-of-hand guards for heavy impact & crushing",
+  },
+  {
+    key: "heat",
+    label: "High Heat & Thermal Exposure",
+    desc: "Contact heat & radiant heat protection up to extreme temp",
+  },
+  {
+    key: "food-safe",
+    label: "Food Contact & Processing",
+    desc: "Certified food-safe contact for food, meat, produce",
   },
   {
     key: "oil-grease",
     label: "Oil & Grease Contact",
-    desc: "Grip and protection in oily/greasy environments",
+    desc: "Double dipped & sandy finish grip in oily/wet conditions",
+  },
+  {
+    key: "arm-sleeve",
+    label: "Forearm & Arm Protection",
+    desc: "Extended cuffs and protective sleeves for arm safety",
   },
   {
     key: "static",
     label: "Electrostatic Discharge (ESD)",
-    desc: "Anti-static protection for sensitive components",
+    desc: "Anti-static protection for sensitive electronics",
   },
   {
     key: "abrasion",
     label: "Abrasion & General Wear",
-    desc: "Resistance to rubbing, rough surfaces, handling",
-  },
-  {
-    key: "heat",
-    label: "Contact Heat",
-    desc: "Protection from moderate thermal exposure",
+    desc: "Resistance to rubbing, rough surfaces, heavy handling",
   },
 ];
 
@@ -135,23 +180,53 @@ function getMatchingProducts(
 ): Product[] {
   if (!industry || hazards.length === 0) return [];
 
-  // Count how many "primary" (non-abrasion) hazards are selected
-  const primaryHazards = hazards.filter((h) => h !== "abrasion");
-
   const scored = products.map((p) => {
     let score = 0;
 
-    // ── Primary hazard matches (strong signals, +10 each) ──
+    // ── Primary hazard matches (strong signals) ──
     if (hazards.includes("chemical-splash") && p.category === "chemical-protection") score += 10;
+
     if (hazards.includes("cut-sharp") && p.category === "cut-resistant") {
       score += 10;
-      if (p.cutLevel === "E") score += 3;
+      if (p.cutLevel === "F") score += 4;
+      else if (p.cutLevel === "E") score += 3;
       else if (p.cutLevel === "D") score += 2;
       else if (p.cutLevel === "C") score += 1;
     }
-    if (hazards.includes("oil-grease") && p.category === "oil-grip") score += 10;
+
+    if (hazards.includes("impact")) {
+      if (p.slug === "impact-pro" || p.name.toLowerCase().includes("impact") || p.features.some(f => f.toLowerCase().includes("impact") || f.toLowerCase().includes("tpr"))) {
+        score += 16;
+      }
+    }
+
+    if (hazards.includes("heat")) {
+      if (p.slug === "cst-heat") score += 16;
+      else if (p.slug === "cst-kev-h") score += 14;
+      else if (p.certifications.some((c) => c.includes("EN 407"))) score += 9;
+      else if (p.features.some((f) => f.toLowerCase().includes("heat"))) score += 6;
+    }
+
+    if (hazards.includes("food-safe")) {
+      if (p.slug === "cst-pet-c" || p.slug === "cst-hppe-f") score += 16;
+      else if (p.certifications.some((c) => c.toLowerCase().includes("food")) || p.features.some(f => f.toLowerCase().includes("food"))) {
+        score += 12;
+      }
+    }
+
+    if (hazards.includes("oil-grease")) {
+      if (p.category === "oil-grip") score += 10;
+      if (p.slug === "nitrigrip-1") score += 4;
+      if (p.features.some(f => f.toLowerCase().includes("sandy nitrile") || f.toLowerCase().includes("oil"))) score += 3;
+    }
+
+    if (hazards.includes("arm-sleeve")) {
+      if (p.slug === "cst-slv-d") score += 18;
+      else if (p.slug === "chem-18" || p.slug === "cst-cut-d-l" || p.slug === "cst-hppe-f") score += 12;
+      else if (p.features.some(f => f.toLowerCase().includes("cuff") || f.toLowerCase().includes("sleeve"))) score += 5;
+    }
+
     if (hazards.includes("static") && p.category === "anti-static") score += 10;
-    if (hazards.includes("heat") && p.certifications.some((c) => c.includes("EN 407"))) score += 8;
 
     // ── Abrasion is a weak/secondary signal — only boost if no primary hazard matched ──
     if (hazards.includes("abrasion") && score === 0) {
@@ -162,9 +237,12 @@ function getMatchingProducts(
     // ── Industry-specific boosts (only on top of existing matches) ──
     if (score > 0) {
       if (industry === "chemical" && p.category === "chemical-protection") score += 3;
-      if (industry === "oil-gas" && p.thickness) score += 2;
+      if (industry === "oil-gas" && (p.thickness || p.slug === "nitrigrip-1")) score += 3;
       if (industry === "electronics" && p.category === "anti-static") score += 5;
-      if (industry === "glass-metal" && p.category === "cut-resistant" && (p.cutLevel === "D" || p.cutLevel === "E")) score += 4;
+      if (industry === "glass-metal" && p.category === "cut-resistant" && (p.cutLevel === "D" || p.cutLevel === "E" || p.cutLevel === "F")) score += 4;
+      if (industry === "construction" && (p.slug === "impact-pro" || p.slug === "grip-guard-max" || p.slug === "nitrigrip-1" || p.slug === "cst-cut-d-l")) score += 5;
+      if (industry === "foundry-heat" && (p.slug === "cst-heat" || p.slug === "cst-kev-h" || p.slug === "cst-aram-f")) score += 5;
+      if (industry === "food-processing" && (p.slug === "cst-pet-c" || p.slug === "cst-hppe-f")) score += 6;
       if (industry === "tyre-rubber" && p.category === "oil-grip") score += 3;
       if (industry === "general" && p.category === "general-purpose") score += 4;
     }
@@ -184,7 +262,7 @@ function getMatchingProducts(
 
   return sorted
     .filter((s) => s.score >= threshold)
-    .slice(0, primaryHazards.length >= 2 ? 4 : 3) // tighter results for focused queries
+    .slice(0, 6)
     .map((s) => s.product);
 }
 

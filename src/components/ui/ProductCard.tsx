@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Settings2 } from "lucide-react";
@@ -10,6 +13,8 @@ type Props = {
 };
 
 export default function ProductCard({ product, compact = false }: Props) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <Link
       href={`/products/${product.slug}`}
@@ -22,13 +27,14 @@ export default function ProductCard({ product, compact = false }: Props) {
       />
 
       <div className="relative h-56 overflow-hidden bg-slate-50/50 border-b border-slate-100 group-hover:bg-slate-50 transition-colors">
-        {product.images.length > 0 ? (
+        {product.images.length > 0 && !imgError ? (
           <Image
             src={product.images[0]}
             alt={product.name}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            onError={() => setImgError(true)}
           />
         ) : (
           <ProductImagePlaceholder

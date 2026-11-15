@@ -1,8 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Target, Globe, Handshake } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import CertificationMarks from "@/components/ui/CertificationMarks";
+
+export const metadata: Metadata = {
+  title: "About Us | Cephas Safe Tech",
+  description:
+    "Cephas Medical Private Limited is a global manufacturer of chemical-resistant nitrile gloves and PPE, operating an automated dipping line in Virudhunagar, Tamil Nadu with 8.4M pairs/year capacity.",
+  keywords: [
+    "about Cephas Safe Tech",
+    "Cephas Medical Private Limited",
+    "glove factory Virudhunagar",
+    "glove manufacturer Tamil Nadu",
+    "Make in India PPE manufacturer",
+  ],
+};
 
 export default function About() {
   return (

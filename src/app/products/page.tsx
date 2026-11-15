@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, HelpCircle, Download, Shield, FlaskConical, Ruler } from "lucide-react";
@@ -56,17 +56,37 @@ const allVariants = chemProducts.flatMap(
     })) || []
 );
 
+const filterTabs = [
+  "All",
+  "Chemical Protection",
+  "Cut Resistant",
+  "Anti-Static",
+  "Oil Grip",
+  "General Purpose",
+];
+
 export default function Products() {
   const [activeTab, setActiveTab] = useState("All");
 
-  const filterTabs = [
-    "All",
-    "Chemical Protection",
-    "Cut Resistant",
-    "Anti-Static",
-    "Oil Grip",
-    "General Purpose",
-  ];
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("cephass_products_active_tab");
+      if (saved && filterTabs.includes(saved)) {
+        setActiveTab(saved);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    try {
+      sessionStorage.setItem("cephass_products_active_tab", tab);
+    } catch {
+      // ignore
+    }
+  };
 
   const filteredProducts =
     activeTab === "All"
@@ -93,7 +113,7 @@ export default function Products() {
               {filterTabs.map((tab) => (
                 <button
                   key={tab}
-                  onClick={() => setActiveTab(tab)}
+                  onClick={() => handleTabChange(tab)}
                   className={`whitespace-nowrap font-display text-lg md:text-xl tracking-wider transition-colors ${
                     activeTab === tab
                       ? "text-accent border-b-2 border-accent pb-1"
