@@ -70,43 +70,44 @@ const familyCards = [
 ];
 
 export default function ChemicalResistantGlovesPage() {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "Chemical Resistant Nitrile Gloves",
-      description: chemicalDescription,
-      url: `${siteUrl}/products/chemical-resistant-gloves`,
-      mainEntity: {
-        "@type": "ItemList",
-        itemListElement: chemicalProducts.map((product, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          url: `${siteUrl}/products/${product.slug}`,
-          name: product.name,
-        })),
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Chemical Resistant Nitrile Gloves",
+        description: chemicalDescription,
+        url: `${siteUrl}/products/chemical-resistant-gloves`,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: chemicalProducts.map((product, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `${siteUrl}/products/${product.slug}`,
+            name: product.name,
+          })),
+        },
       },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Products",
-          item: `${siteUrl}/products`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Chemical Resistant Gloves",
-          item: `${siteUrl}/products/chemical-resistant-gloves`,
-        },
-      ],
-    },
-  ];
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Products",
+            item: `${siteUrl}/products`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Chemical Resistant Gloves",
+            item: `${siteUrl}/products/chemical-resistant-gloves`,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="bg-white min-h-screen">

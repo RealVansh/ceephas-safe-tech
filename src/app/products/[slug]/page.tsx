@@ -54,69 +54,70 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         .filter(Boolean)
         .join(" ")
     ) || [];
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: product.name,
-      description: product.seoDescription || product.application,
-      brand: {
-        "@type": "Brand",
-        name: "Cephas",
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        name: product.name,
+        description: product.seoDescription || product.application,
+        brand: {
+          "@type": "Brand",
+          name: "Cephas",
+        },
+        manufacturer: {
+          "@type": "Organization",
+          name: "Cephas Medical Private Limited",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Virudhunagar",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+        },
+        category: product.category.replace("-", " "),
+        material: product.material,
+        image: product.images.map((image) => `${siteUrl}${image}`),
+        url: productUrl,
+        additionalProperty: [
+          { "@type": "PropertyValue", name: "Application", value: product.application },
+          { "@type": "PropertyValue", name: "Certifications", value: product.certifications.join(", ") },
+          product.lengthLabel
+            ? { "@type": "PropertyValue", name: "Length", value: product.lengthLabel }
+            : undefined,
+          product.variants?.length
+            ? { "@type": "PropertyValue", name: "Available configurations", value: variantNames.join("; ") }
+            : undefined,
+        ].filter(Boolean),
       },
-      manufacturer: {
-        "@type": "Organization",
-        name: "Cephas Medical Private Limited",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Virudhunagar",
-          addressRegion: "Tamil Nadu",
-          addressCountry: "IN",
-        },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Products",
+            item: `${siteUrl}/products`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: product.name,
+            item: productUrl,
+          },
+        ],
       },
-      category: product.category.replace("-", " "),
-      material: product.material,
-      image: product.images.map((image) => `${siteUrl}${image}`),
-      url: productUrl,
-      additionalProperty: [
-        { "@type": "PropertyValue", name: "Application", value: product.application },
-        { "@type": "PropertyValue", name: "Certifications", value: product.certifications.join(", ") },
-        product.lengthLabel
-          ? { "@type": "PropertyValue", name: "Length", value: product.lengthLabel }
-          : undefined,
-        product.variants?.length
-          ? { "@type": "PropertyValue", name: "Available configurations", value: variantNames.join("; ") }
-          : undefined,
-      ].filter(Boolean),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: siteUrl,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Products",
-          item: `${siteUrl}/products`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: product.name,
-          item: productUrl,
-        },
-      ],
-    },
-  ];
+    ],
+  };
 
   return (
-    <div className="bg-white min-h-screen pt-8 pb-24 overflow-x-hidden">
+    <div className="bg-white min-h-screen pt-16 pb-24 overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -130,7 +131,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
         {/* ─── Two Column Layout ─── */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 mb-24 overflow-hidden">
           
-          {/* LEFT COLUMN: Image Gallery & Certs */}
+          {/* LEFT COLUMN: Image Gallery, Certs & (for chemical products) Configurator */}
           <div className="lg:col-span-7 animate-fade-in-up">
             {product.images.length > 0 ? (
               <ProductGallery
@@ -153,6 +154,47 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                 </div>
               ))}
             </div>
+
+            {/* Chemical products: Manufacturing Options + Configurator in left column */}
+            {isChemicalProduct && (
+              <div className="mt-10 space-y-8">
+                {/* Manufacturing Options */}
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <h2 className="font-display text-2xl text-text-primary mb-3">
+                    {product.lengthLabel} Nitrile Glove Manufacturing Options
+                  </h2>
+                  <p className="text-sm text-text-secondary leading-relaxed mb-3">
+                    Cephas manufactures chemical resistant nitrile gloves for
+                    industrial buyers, distributors, OEM programs and private label
+                    requirements. This range includes uncommon specifications such
+                    as flock lined nitrile gloves, long cuff nitrile gloves and
+                    heavy-duty mil thickness options.
+                  </p>
+                  <p className="text-sm text-text-secondary leading-relaxed">
+                    Available specifications include {variantNames.join(", ")}.
+                  </p>
+                  <Link
+                    href="/products/chemical-resistant-gloves"
+                    className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent hover:underline"
+                  >
+                    View Complete Chemical Resistant Range
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {/* Variant Configurator */}
+                {product.variants && product.variants.length > 0 && (
+                  <div id="configurator" className="scroll-mt-32">
+                    <ProductConfigurator
+                      variants={product.variants}
+                      productCode={product.code}
+                      lengthLabel={product.lengthLabel}
+                      tagline={product.tagline}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* RIGHT COLUMN: Content */}
@@ -182,8 +224,8 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
               {product.category.replace("-", " ")}
             </div>
 
-            {/* Customizability Banner */}
-            {product.variants && product.variants.length > 0 && (
+            {/* Customizability Banner — only for non-chemical (chemical has configurator in left col) */}
+            {!isChemicalProduct && product.variants && product.variants.length > 0 && (
               <a href="#configurator" className="group block w-full mb-10 bg-accent/5 border border-accent/20 rounded-xl p-4 hover:bg-accent/10 transition-colors duration-300">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -275,42 +317,37 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
               </div>
             )}
 
-            {isChemicalProduct && (
-              <div className="mb-10 rounded-xl border border-slate-200 bg-slate-50 p-5">
-                <h2 className="font-display text-2xl text-text-primary mb-3">
-                  {product.lengthLabel} Nitrile Glove Manufacturing Options
-                </h2>
-                <p className="text-sm text-text-secondary leading-relaxed mb-3">
-                  Cephas manufactures chemical resistant nitrile gloves for
-                  industrial buyers, distributors, OEM programs and private label
-                  requirements. This range includes uncommon specifications such
-                  as flock lined nitrile gloves, long cuff nitrile gloves and
-                  heavy-duty mil thickness options.
-                </p>
-                <p className="text-sm text-text-secondary leading-relaxed">
-                  Available specifications include {variantNames.join(", ")}.
-                </p>
-                <Link
-                  href="/products/chemical-resistant-gloves"
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent hover:underline"
-                >
-                  View Complete Chemical Resistant Range
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+            {/* Non-chemical: CTA buttons */}
+            {!isChemicalProduct && (
+              <>
+                {product.variants && product.variants.length > 0 ? (
+                  <div id="configurator" className="scroll-mt-32">
+                    <ProductConfigurator
+                      variants={product.variants}
+                      productCode={product.code}
+                      lengthLabel={product.lengthLabel}
+                      tagline={product.tagline}
+                    />
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <Link href={`/contact?product=${encodeURIComponent(product.code)}`} className="w-full flex items-center justify-center gap-3 py-4 bg-cta text-white font-bold uppercase tracking-widest rounded hover:bg-cta-light transition-colors text-sm shadow-md">
+                      Enquire Now <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    
+                    <Link 
+                      href={`/contact?intent=catalog&product=${encodeURIComponent(product.code)}`} 
+                      className="w-full flex items-center justify-center gap-3 py-4 bg-accent border border-accent text-white font-bold uppercase tracking-widest rounded hover:bg-accent-light hover:shadow-[0_4px_15px_rgba(47,49,146,0.35)] transition-all duration-300 text-sm shadow-md group"
+                    >
+                      <Download className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" /> Download Full Catalogue
+                    </Link>
+                  </div>
+                )}
+              </>
             )}
 
-            {/* Variant Configurator */}
-            {product.variants && product.variants.length > 0 ? (
-              <div id="configurator" className="scroll-mt-32">
-                <ProductConfigurator
-                  variants={product.variants}
-                  productCode={product.code}
-                  lengthLabel={product.lengthLabel}
-                  tagline={product.tagline}
-                />
-              </div>
-            ) : (
+            {/* Chemical products: simple CTA in right column */}
+            {isChemicalProduct && (
               <div className="space-y-4">
                 <Link href={`/contact?product=${encodeURIComponent(product.code)}`} className="w-full flex items-center justify-center gap-3 py-4 bg-cta text-white font-bold uppercase tracking-widest rounded hover:bg-cta-light transition-colors text-sm shadow-md">
                   Enquire Now <ArrowRight className="w-4 h-4" />

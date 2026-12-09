@@ -72,7 +72,7 @@ function ContactFormContent() {
   });
 
   const onSubmit = async (data: FormData) => {
-    if (selectedProducts.length === 0) {
+    if (!isCatalogIntent && selectedProducts.length === 0) {
       setProductError("Please select at least one product interest or General Enquiry");
       return;
     }
@@ -87,7 +87,9 @@ function ContactFormContent() {
         },
         body: JSON.stringify({
           ...data,
-          product: selectedProducts.join(", "),
+          product:
+            selectedProducts.join(", ") ||
+            (isCatalogIntent ? "Catalogue Download" : "General Enquiry"),
         }),
       });
 
@@ -199,7 +201,7 @@ function ContactFormContent() {
                   {/* Multi-Select Product Interest */}
                   <div>
                     <label className="block text-xs text-text-tertiary uppercase tracking-wider font-semibold mb-3">
-                      Product Interest *
+                      Product Interest {isCatalogIntent ? "(Optional)" : "*"}
                       {selectedProducts.length > 0 && (
                         <span className="ml-2 text-accent">
                           ({selectedProducts.length} selected)
@@ -250,7 +252,7 @@ function ContactFormContent() {
                     <label className={labelCls}>Message / Requirements (Optional)</label>
                     {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
                   </div>
-                  <button type="submit" disabled={isSubmitting} className="w-full flex items-center justify-center gap-3 py-4 bg-cta text-white font-bold uppercase tracking-widest rounded hover:bg-cta-light transition-colors disabled:opacity-50">
+                  <button type="submit" disabled={isSubmitting} className={`w-full flex items-center justify-center gap-3 py-4 bg-cta text-white font-bold uppercase tracking-widest ${isCatalogIntent ? "rounded-full" : "rounded"} hover:bg-cta-light transition-colors disabled:opacity-50`}>
                     {isSubmitting ? "Processing..." : isCatalogIntent ? "Submit & Download" : "Send Enquiry"} <ArrowRight className="w-5 h-5" />
                   </button>
                 </form>
@@ -300,11 +302,12 @@ function ContactFormContent() {
                 <a href="https://www.cephasmedical.net" target="_blank" className="text-sm text-text-primary hover:text-accent transition-colors">www.cephasmedical.net</a>
               </div>
             </div>
-            <div className="mt-8 relative h-80 rounded overflow-hidden border border-slate-700/50">
+            <div className="mt-8 relative h-80 overflow-hidden rounded-xl border border-slate-200/80 shadow-[0_8px_24px_rgba(15,23,42,0.12)]">
               <iframe
                 src="https://maps.google.com/maps?q=Cephas+Medical+Pvt+Ltd+II,+Virudhunagar&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
+                className="block rounded-xl"
                 style={{ border: 0 }}
                 allowFullScreen={false}
                 loading="lazy"
