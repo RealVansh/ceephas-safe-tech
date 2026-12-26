@@ -5,6 +5,20 @@ export type ProductVariant = {
   electrostaticDissipative?: boolean;
 };
 
+export type ProductTechnicalData = {
+  dimensions: { size: string; length: string; palmWidth: string }[];
+  chemicalResistance: {
+    chemical: string;
+    breakthroughTime: string;
+    performanceLevel: string;
+  }[];
+  chemicalStandard: string;
+  chemicalClassification: string;
+  mechanicalPerformance: { property: string; result: string }[];
+  mechanicalStandard: string;
+  qualitySpecification: string;
+};
+
 export type Product = {
   slug: string;
   code: string;
@@ -16,12 +30,15 @@ export type Product = {
   material: string;
   sizes: string[];
   packaging?: string;
+  specifications?: { label: string; value: string }[];
+  technicalData?: ProductTechnicalData;
   features: string[];
   certifications: string[];
   markings?: string;
   application: string;
   cutLevel?: string;
   images: string[]; // first image = main (card + detail hero), rest = gallery
+  imageIsIllustrative?: boolean;
   variants?: ProductVariant[];
   lengthLabel?: string; // e.g. "13 Inch", "18 Inch"
   tagline?: string; // premium positioning copy
@@ -77,8 +94,141 @@ export const products: Product[] = [
       { thickness: "13 mil", lining: "Flock lined", brandName: "Golden Hands" },
       { thickness: "15 mil", lining: "Flock lined", brandName: "Cephas / Breg Pro" },
       { thickness: "18 mil", lining: "Flock lined", brandName: "Chempro Safe" },
-      { thickness: "15 mil", lining: "Flock lined", electrostaticDissipative: true },
-      { thickness: "18 mil", lining: "Flock lined", electrostaticDissipative: true },
+    ],
+  },
+  {
+    slug: "chem-13-esd",
+    code: "CHEM-13-ESD",
+    name: "13 Inch ESD Nitrile Flock-Lined Gloves",
+    category: "chemical-protection",
+    accentColor: "#12664A",
+    lengthLabel: "13 Inch",
+    badge: "ESD",
+    tagline:
+      "Green electrostatic dissipative nitrile gloves for chemical handling and ESD-sensitive work.",
+    seoTitle: "13 Inch Green ESD Nitrile Flock-Lined Gloves",
+    seoDescription:
+      "Green 13-inch electrostatic dissipative nitrile flock-lined gloves in 15 mil and 18 mil configurations.",
+    seoKeywords: [
+      "13 inch ESD nitrile gloves",
+      "green ESD gloves",
+      "ESD nitrile flock lined gloves",
+      "CNF 15 ESD",
+      "CNF 18 ESD",
+    ],
+    material: "Nitrile rubber",
+    sizes: ["7", "8", "9", "10", "11"],
+    packaging: "1 × 12 × 12 pairs",
+    specifications: [
+      { label: "Color", value: "Green" },
+      { label: "Surface finish", value: "Washed" },
+      { label: "Cuff", value: "Straight" },
+      { label: "PPE category", value: "III" },
+      {
+        label: "Product codes",
+        value: "CNF 15 (15 mil) · CNF 18 (18 mil)",
+      },
+      { label: "PPE regulation", value: "EU 2016/425" },
+      { label: "Quality system", value: "ISO 9001:2015" },
+      {
+        label: "Food contact",
+        value:
+          "TDS states formulation ingredients comply with FDA/EU requirements for repeated food contact",
+      },
+      {
+        label: "Glove markings",
+        value: "AJKLMNOPT · VIRUS · 4101X · EN 16350",
+      },
+    ],
+    features: [
+      "Electrostatic dissipative (ESD) nitrile rubber glove",
+      "Flock lined for comfort and easier donning and doffing",
+      "Washed, reusable, with good grip, dexterity, and fingertip precision",
+      "Good solvent resistance",
+      "Reduced risk of allergic reactions",
+      "Free of extractable proteins and silicone",
+    ],
+    certifications: [
+      "CAT III",
+      "EN ISO 21420:2020",
+      "EN 388:2016+A1:2018",
+      "EN ISO 374-5:2016",
+      "EN ISO 374-1:2016+A1:2018 Type A",
+      "BS EN 1149-5:2018",
+      "EN 16350",
+      "21 CFR 177.2600",
+    ],
+    application:
+      "Chemical, solvent, and petroleum hydrocarbon handling; chemical processing, oil refining, and chemical transport; aerospace and automotive workshops; electronic assembly, semiconductor and PCB manufacturing; and handling ESD-sensitive electrical and electronic components.",
+    images: [
+      "/assets/products/chem-13-esd/main-1024x682.png",
+      "/assets/products/chem-13-esd/detail-1024x682.png",
+    ],
+    imageIsIllustrative: true,
+    technicalData: {
+      dimensions: [
+        { size: "7", length: "330 mm ±10 mm", palmWidth: "95 mm ±3 mm" },
+        { size: "8", length: "330 mm ±10 mm", palmWidth: "105 mm ±3 mm" },
+        { size: "9", length: "330 mm ±10 mm", palmWidth: "115 mm ±3 mm" },
+        { size: "10", length: "330 mm ±10 mm", palmWidth: "125 mm ±3 mm" },
+        { size: "11", length: "330 mm ±10 mm", palmWidth: "133 mm ±3 mm" },
+      ],
+      chemicalStandard: "BS EN ISO 374-1:2016+A1:2018",
+      chemicalClassification: "Type A",
+      chemicalResistance: [
+        { chemical: "Methanol (A)", breakthroughTime: "39 minutes", performanceLevel: "2" },
+        { chemical: "n-Heptane (J)", breakthroughTime: ">480 minutes", performanceLevel: "6" },
+        {
+          chemical: "Sodium hydroxide 40% (K)",
+          breakthroughTime: ">480 minutes",
+          performanceLevel: "6",
+        },
+        {
+          chemical: "Sulphuric acid 96% (L)",
+          breakthroughTime: "48 minutes",
+          performanceLevel: "2",
+        },
+        { chemical: "Nitric acid 65% (M)", breakthroughTime: "24 minutes", performanceLevel: "1" },
+        { chemical: "Acetic acid 99% (N)", breakthroughTime: "34 minutes", performanceLevel: "2" },
+        {
+          chemical: "Formaldehyde 37% (T)",
+          breakthroughTime: ">480 minutes",
+          performanceLevel: "6",
+        },
+        {
+          chemical: "Ammonium hydroxide 25% (O)",
+          breakthroughTime: "91 minutes",
+          performanceLevel: "3",
+        },
+        {
+          chemical: "Hydrogen peroxide 30% (P)",
+          breakthroughTime: ">480 minutes",
+          performanceLevel: "6",
+        },
+      ],
+      mechanicalStandard: "EN 388:2016",
+      mechanicalPerformance: [
+        { property: "Abrasion resistance", result: "Level 4" },
+        { property: "Cut resistance", result: "Level 1" },
+        { property: "Tear resistance", result: "Level 0" },
+        { property: "Puncture resistance", result: "Level 1" },
+        { property: "TDM cut resistance", result: "Not tested" },
+      ],
+      qualitySpecification: "AQL 0.65 (EN ISO 374-2:2019, Annex A)",
+    },
+    variants: [
+      {
+        thickness: "15 mil",
+        lining: "Flock lined",
+        brandName: "Cephas / Breg Pro",
+        electrostaticDissipative: true,
+      },
+      {
+        thickness: "18 mil",
+        lining: "Flock lined",
+        brandName: "Chempro Safe",
+        electrostaticDissipative: true,
+      },
     ],
   },
   {

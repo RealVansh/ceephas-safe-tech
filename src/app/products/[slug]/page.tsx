@@ -145,6 +145,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                 productName={product.name}
                 placeholderLabel={product.code}
                 placeholderColor={product.accentColor}
+                imageIsIllustrative={product.imageIsIllustrative}
               />
             ) : (
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mb-6 shadow-sm">
@@ -188,7 +189,8 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                   </Link>
                 </div>
 
-                {product.variants?.some((variant) => variant.electrostaticDissipative) && (
+                {product.variants?.some((variant) => variant.electrostaticDissipative) &&
+                  !product.variants.every((variant) => variant.electrostaticDissipative) && (
                   <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5">
                     <div className="mb-2 flex flex-wrap items-center gap-2">
                       <h2 className="font-display text-2xl text-text-primary">
@@ -208,6 +210,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                 {product.variants && product.variants.length > 0 && (
                   <div id="configurator" className="scroll-mt-32">
                     <ProductConfigurator
+                      key={product.code}
                       variants={product.variants}
                       productCode={product.code}
                       lengthLabel={product.lengthLabel}
@@ -296,6 +299,16 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                   ))}
                 </div>
               </div>
+              {product.specifications?.map((spec) => (
+                <div key={spec.label} className="grid grid-cols-3 border-b border-slate-200 py-4">
+                  <div className="col-span-1 text-sm font-bold text-slate-400 uppercase tracking-wider">
+                    {spec.label}
+                  </div>
+                  <div className="col-span-2 text-sm text-text-secondary break-words">
+                    {spec.value}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Features */}
@@ -345,6 +358,7 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                 {product.variants && product.variants.length > 0 ? (
                   <div id="configurator" className="scroll-mt-32">
                     <ProductConfigurator
+                      key={product.code}
                       variants={product.variants}
                       productCode={product.code}
                       lengthLabel={product.lengthLabel}
@@ -385,6 +399,106 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
             )}
           </div>
         </div>
+
+        {product.technicalData && (
+          <section className="mb-24 border-t border-slate-200 pt-16">
+            <div className="mb-10 max-w-3xl">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                Product data
+              </p>
+              <h2 className="font-display text-3xl text-text-primary md:text-4xl">
+                Technical Specifications
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                Technical values and test classifications are shown as stated in the product data sheet.
+              </p>
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-2">
+              <div className="space-y-8">
+                <div className="overflow-hidden rounded-xl border border-slate-200">
+                  <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+                    <h3 className="font-display text-xl text-text-primary">Size Dimensions</h3>
+                    <p className="mt-1 text-xs text-text-secondary">Length and palm width by size</p>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-white text-xs uppercase tracking-wider text-slate-500">
+                        <tr>
+                          <th scope="col" className="px-5 py-3 font-bold">Size</th>
+                          <th scope="col" className="px-5 py-3 font-bold">Length</th>
+                          <th scope="col" className="px-5 py-3 font-bold">Palm width</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {product.technicalData.dimensions.map((dimension) => (
+                          <tr key={dimension.size} className="border-t border-slate-100">
+                            <td className="px-5 py-3 font-semibold text-text-primary">{dimension.size}</td>
+                            <td className="px-5 py-3 text-text-secondary">{dimension.length}</td>
+                            <td className="px-5 py-3 text-text-secondary">{dimension.palmWidth}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="overflow-hidden rounded-xl border border-slate-200">
+                  <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+                    <h3 className="font-display text-xl text-text-primary">Mechanical Performance</h3>
+                    <p className="mt-1 text-xs text-text-secondary">{product.technicalData.mechanicalStandard}</p>
+                  </div>
+                  <div className="divide-y divide-slate-100">
+                    {product.technicalData.mechanicalPerformance.map((result) => (
+                      <div key={result.property} className="flex justify-between gap-4 px-5 py-3 text-sm">
+                        <span className="text-text-secondary">{result.property}</span>
+                        <span className="text-right font-semibold text-text-primary">{result.result}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-8">
+                <div className="overflow-hidden rounded-xl border border-slate-200">
+                  <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+                    <h3 className="font-display text-xl text-text-primary">Chemical Resistance</h3>
+                    <p className="mt-1 text-xs text-text-secondary">
+                      {product.technicalData.chemicalStandard} · {product.technicalData.chemicalClassification}
+                    </p>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-white text-xs uppercase tracking-wider text-slate-500">
+                        <tr>
+                          <th scope="col" className="px-5 py-3 font-bold">Chemical</th>
+                          <th scope="col" className="px-5 py-3 font-bold">Breakthrough</th>
+                          <th scope="col" className="px-5 py-3 font-bold">Level</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {product.technicalData.chemicalResistance.map((result) => (
+                          <tr key={result.chemical} className="border-t border-slate-100">
+                            <td className="px-5 py-3 text-text-secondary">{result.chemical}</td>
+                            <td className="px-5 py-3 text-text-secondary">{result.breakthroughTime}</td>
+                            <td className="px-5 py-3 font-semibold text-text-primary">{result.performanceLevel}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-5">
+                  <h3 className="font-display text-xl text-text-primary">Quality Specification</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                    {product.technicalData.qualitySpecification}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ─── RELATED PRODUCTS ─── */}
         <div className="pt-16 border-t border-slate-200 animate-fade-in-up animate-delay-600">

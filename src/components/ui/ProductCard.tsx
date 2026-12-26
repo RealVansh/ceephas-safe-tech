@@ -30,7 +30,11 @@ export default function ProductCard({ product, compact = false }: Props) {
         {product.images.length > 0 && !imgError ? (
           <Image
             src={product.images[0]}
-            alt={product.name}
+            alt={
+              product.imageIsIllustrative
+                ? `${product.name} (illustrative image)`
+                : product.name
+            }
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

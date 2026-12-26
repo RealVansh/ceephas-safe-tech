@@ -23,8 +23,14 @@ export default function ProductConfigurator({
 
   const [selectedThickness, setSelectedThickness] = useState<string | null>(null);
   const [selectedLining, setSelectedLining] = useState<string | null>(null);
-  const [selectedEsd, setSelectedEsd] = useState(false);
   const hasEsdVariants = variants.some((variant) => variant.electrostaticDissipative);
+  const hasStandardVariants = variants.some(
+    (variant) => !variant.electrostaticDissipative
+  );
+  const hasMultipleProtectionModes = hasEsdVariants && hasStandardVariants;
+  const [selectedEsd, setSelectedEsd] = useState(
+    () => variants.length > 0 && variants.every((variant) => variant.electrostaticDissipative)
+  );
 
   // Find the currently matched variant
   const selectedVariant = variants.find(
@@ -106,7 +112,7 @@ export default function ProductConfigurator({
         </p>
       </div>
 
-      {hasEsdVariants && (
+      {hasMultipleProtectionModes && (
         <div className="mb-6">
           <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
             Electrostatic protection

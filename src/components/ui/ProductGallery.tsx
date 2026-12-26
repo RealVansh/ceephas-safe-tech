@@ -9,6 +9,7 @@ type Props = {
   productName: string;
   placeholderLabel?: string;
   placeholderColor?: string;
+  imageIsIllustrative?: boolean;
 };
 
 export default function ProductGallery({
@@ -16,6 +17,7 @@ export default function ProductGallery({
   productName,
   placeholderLabel,
   placeholderColor,
+  imageIsIllustrative = false,
 }: Props) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasError, setHasError] = useState(false);
@@ -38,7 +40,9 @@ export default function ProductGallery({
       <div className="relative aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mb-4 shadow-sm">
         <Image
           src={images[activeIndex]}
-          alt={`${productName} - Image ${activeIndex + 1}`}
+          alt={`${productName} - Image ${activeIndex + 1}${
+            imageIsIllustrative ? " (illustrative image)" : ""
+          }`}
           fill
           className="object-cover transition-opacity duration-300"
           sizes="(max-width: 1024px) 100vw, 58vw"
