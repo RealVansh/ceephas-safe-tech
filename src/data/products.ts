@@ -2,6 +2,7 @@ export type ProductVariant = {
   thickness: string;
   lining: "Unlined" | "Flock lined";
   brandName?: string;
+  electrostaticDissipative?: boolean;
 };
 
 export type Product = {
@@ -76,6 +77,8 @@ export const products: Product[] = [
       { thickness: "13 mil", lining: "Flock lined", brandName: "Golden Hands" },
       { thickness: "15 mil", lining: "Flock lined", brandName: "Cephas / Breg Pro" },
       { thickness: "18 mil", lining: "Flock lined", brandName: "Chempro Safe" },
+      { thickness: "15 mil", lining: "Flock lined", electrostaticDissipative: true },
+      { thickness: "18 mil", lining: "Flock lined", electrostaticDissipative: true },
     ],
   },
   {

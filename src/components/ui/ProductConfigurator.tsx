@@ -23,15 +23,54 @@ export default function ProductConfigurator({
 
   const [selectedThickness, setSelectedThickness] = useState<string | null>(null);
   const [selectedLining, setSelectedLining] = useState<string | null>(null);
+  const [selectedEsd, setSelectedEsd] = useState(false);
+  const hasEsdVariants = variants.some((variant) => variant.electrostaticDissipative);
 
   // Find the currently matched variant
   const selectedVariant = variants.find(
-    (v) => v.thickness === selectedThickness && v.lining === selectedLining
+    (v) =>
+      v.thickness === selectedThickness &&
+      v.lining === selectedLining &&
+      Boolean(v.electrostaticDissipative) === selectedEsd
   );
 
   // Check if a combination is valid
-  const isValidCombo = (thickness: string, lining: string) =>
-    variants.some((v) => v.thickness === thickness && v.lining === lining);
+  const isValidCombo = (thickness: string, lining: string, esd = selectedEsd) =>
+    variants.some(
+      (v) =>
+        v.thickness === thickness &&
+        v.lining === lining &&
+        Boolean(v.electrostaticDissipative) === esd
+    );
+
+  const handleEsdSelect = (esd: boolean) => {
+    setSelectedEsd(esd);
+    if (
+      selectedThickness &&
+      selectedLining &&
+      !isValidCombo(selectedThickness, selectedLining, esd)
+    ) {
+      setSelectedThickness(null);
+      setSelectedLining(null);
+      return;
+    }
+    if (
+      selectedThickness &&
+      !variants.some(
+        (v) => v.thickness === selectedThickness && Boolean(v.electrostaticDissipative) === esd
+      )
+    ) {
+      setSelectedThickness(null);
+    }
+    if (
+      selectedLining &&
+      !variants.some(
+        (v) => v.lining === selectedLining && Boolean(v.electrostaticDissipative) === esd
+      )
+    ) {
+      setSelectedLining(null);
+    }
+  };
 
   // When selecting thickness, check if the current lining is still valid
   const handleThicknessSelect = (t: string) => {
@@ -54,6 +93,7 @@ export default function ProductConfigurator({
   if (selectedThickness) enquiryParams.set("thickness", selectedThickness);
   if (selectedLining) enquiryParams.set("lining", selectedLining);
   if (lengthLabel) enquiryParams.set("length", lengthLabel);
+  if (selectedEsd) enquiryParams.set("esd", "true");
 
   return (
     <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 md:p-6 lg:p-8 shadow-sm overflow-hidden">
@@ -66,6 +106,34 @@ export default function ProductConfigurator({
         </p>
       </div>
 
+      {hasEsdVariants && (
+        <div className="mb-6">
+          <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
+            Electrostatic protection
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: "Standard", value: false },
+              { label: "ESD", value: true },
+            ].map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                onClick={() => handleEsdSelect(option.value)}
+                aria-pressed={selectedEsd === option.value}
+                className={`px-5 py-2.5 rounded-lg text-sm font-bold tracking-wider border transition-all duration-200 ${
+                  selectedEsd === option.value
+                    ? "bg-accent text-white border-accent shadow-[0_4px_12px_rgba(47,49,146,0.25)]"
+                    : "bg-white text-text-primary border-slate-300 hover:border-accent/50 hover:shadow-sm cursor-pointer"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Thickness Selector */}
       <div className="mb-6">
         <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">
@@ -75,8 +143,12 @@ export default function ProductConfigurator({
           {thicknesses.map((t) => {
             const isActive = selectedThickness === t;
             const isDisabled =
-              selectedLining !== null &&
-              !variants.some((v) => v.thickness === t && v.lining === selectedLining);
+              !variants.some(
+                (v) =>
+                  v.thickness === t &&
+                  (selectedLining === null || v.lining === selectedLining) &&
+                  Boolean(v.electrostaticDissipative) === selectedEsd
+              );
 
             return (
               <button
@@ -107,8 +179,12 @@ export default function ProductConfigurator({
           {linings.map((l) => {
             const isActive = selectedLining === l;
             const isDisabled =
-              selectedThickness !== null &&
-              !variants.some((v) => v.lining === l && v.thickness === selectedThickness);
+              !variants.some(
+                (v) =>
+                  v.lining === l &&
+                  (selectedThickness === null || v.thickness === selectedThickness) &&
+                  Boolean(v.electrostaticDissipative) === selectedEsd
+              );
 
             return (
               <button
@@ -150,6 +226,14 @@ export default function ProductConfigurator({
                 {selectedVariant.brandName}
               </span>
             )}
+            {selectedVariant.electrostaticDissipative && (
+              <>
+                {" "}
+                <span className="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">
+                  ESD
+                </span>
+              </>
+            )}
           </p>
         </div>
       )}
@@ -185,18 +269,26 @@ export default function ProductConfigurator({
                 <th className="text-left py-2.5 px-3 font-bold text-slate-500 uppercase tracking-wider text-xs">
                   Brand
                 </th>
+                {hasEsdVariants && (
+                  <th className="text-left py-2.5 px-3 font-bold text-slate-500 uppercase tracking-wider text-xs">
+                    ESD
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
               {variants.map((v, i) => {
                 const isSelected =
-                  v.thickness === selectedThickness && v.lining === selectedLining;
+                  v.thickness === selectedThickness &&
+                  v.lining === selectedLining &&
+                  Boolean(v.electrostaticDissipative) === selectedEsd;
                 return (
                   <tr
                     key={i}
                     onClick={() => {
                       setSelectedThickness(v.thickness);
                       setSelectedLining(v.lining);
+                      setSelectedEsd(Boolean(v.electrostaticDissipative));
                     }}
                     className={`border-b border-slate-100 cursor-pointer transition-colors duration-150 ${
                       isSelected
@@ -224,6 +316,11 @@ export default function ProductConfigurator({
                         <span className="text-slate-300">—</span>
                       )}
                     </td>
+                    {hasEsdVariants && (
+                      <td className="py-3 px-3 text-text-secondary">
+                        {v.electrostaticDissipative ? "Yes" : "No"}
+                      </td>
+                    )}
                   </tr>
                 );
               })}

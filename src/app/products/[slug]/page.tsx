@@ -50,7 +50,13 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
   const isChemicalProduct = product.category === "chemical-protection";
   const variantNames =
     product.variants?.map((variant) =>
-      [product.lengthLabel, variant.thickness, variant.lining, "nitrile chemical resistant gloves"]
+      [
+        product.lengthLabel,
+        variant.thickness,
+        variant.lining,
+        variant.electrostaticDissipative ? "ESD" : undefined,
+        "nitrile chemical resistant gloves",
+      ]
         .filter(Boolean)
         .join(" ")
     ) || [];
@@ -181,6 +187,22 @@ export default async function ProductDetail({ params }: { params: Promise<{ slug
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+
+                {product.variants?.some((variant) => variant.electrostaticDissipative) && (
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-5">
+                    <div className="mb-2 flex flex-wrap items-center gap-2">
+                      <h2 className="font-display text-2xl text-text-primary">
+                        ESD Nitrile Glove Options
+                      </h2>
+                    </div>
+                    <p className="text-sm leading-relaxed text-text-secondary">
+                      The green, flock-lined 13-inch range includes electrostatic
+                      dissipative (ESD) options in 15 mil and 18 mil thicknesses,
+                      alongside standard configurations. Select ESD in the
+                      configurator to view the available specifications.
+                    </p>
+                  </div>
+                )}
 
                 {/* Variant Configurator */}
                 {product.variants && product.variants.length > 0 && (

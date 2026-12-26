@@ -41,6 +41,14 @@ function ContactFormContent() {
   const initialProduct = searchParams.get("product") || "";
   const intent = searchParams.get("intent") || "";
   const isCatalogIntent = intent === "catalog";
+  const initialConfiguration = [
+    searchParams.get("esd") === "true" ? "ESD" : null,
+    searchParams.get("thickness"),
+    searchParams.get("lining"),
+    searchParams.get("length"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   // Multi-select product state
   const [selectedProducts, setSelectedProducts] = useState<string[]>(
@@ -88,7 +96,12 @@ function ContactFormContent() {
         body: JSON.stringify({
           ...data,
           product:
-            selectedProducts.join(", ") ||
+            [
+              selectedProducts.join(", "),
+              initialConfiguration ? `Configuration: ${initialConfiguration}` : "",
+            ]
+              .filter(Boolean)
+              .join(" — ") ||
             (isCatalogIntent ? "Catalogue Download" : "General Enquiry"),
         }),
       });
@@ -208,6 +221,11 @@ function ContactFormContent() {
                         </span>
                       )}
                     </label>
+                    {initialConfiguration && (
+                      <p className="mb-3 text-sm text-text-secondary">
+                        Selected configuration: {initialConfiguration}
+                      </p>
+                    )}
                     <div className="flex flex-wrap gap-2">
                       {/* General Enquiry Option */}
                       <button
