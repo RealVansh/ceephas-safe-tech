@@ -161,10 +161,8 @@ export const products: Product[] = [
     application:
       "Chemical, solvent, and petroleum hydrocarbon handling; chemical processing, oil refining, and chemical transport; aerospace and automotive workshops; electronic assembly, semiconductor and PCB manufacturing; and handling ESD-sensitive electrical and electronic components.",
     images: [
-      "/assets/products/chem-13-esd/main-1024x682.png",
-      "/assets/products/chem-13-esd/detail-1024x682.png",
+      "/assets/products/chem-13-esd/main-photo-1024x682.png",
     ],
-    imageIsIllustrative: true,
     technicalData: {
       dimensions: [
         { size: "7", length: "330 mm ±10 mm", palmWidth: "95 mm ±3 mm" },
